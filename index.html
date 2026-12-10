@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico de Marca & Guiones · Fe Lacuadra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --magenta: #BA4D99;
+    --rosa-claro: #FFE4F7;
+    --crema: #FAF5ED;
+    --marron: #54301C;
+    --azul: #88ADC8;
+    --oliva: #B5B954;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--crema);
+    color: var(--marron);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  header.nav {
+    max-width: 1040px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(84, 48, 28, 0.14);
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 32px;
+    color: var(--marron);
+    text-decoration: none;
+  }
+
+  .logo em {
+    color: var(--magenta);
+    font-style: italic;
+  }
+
+  .nav-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    background-color: var(--rosa-claro);
+    color: var(--marron);
+    border: 1px solid rgba(84, 48, 28, 0.25);
+    padding: 8px 16px;
+    border-radius: 999px;
+  }
+
+  /* Contenedor */
+  .container {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+    flex: 1;
+  }
+
+  /* Hero Buscador */
+  .hero-box {
+    background-color: var(--rosa-claro);
+    border: 2px solid var(--marron);
+    border-radius: 24px;
+    padding: 52px 42px;
+    text-align: center;
+    box-shadow: 12px 12px 0px var(--marron);
+    position: relative;
+  }
+
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--magenta);
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: normal;
+    font-size: clamp(40px, 5.5vw, 66px);
+    line-height: 1.04;
+    margin-bottom: 18px;
+  }
+
+  h1 em {
+    color: var(--magenta);
+    font-style: italic;
+  }
+
+  .hero-lead {
+    max-width: 640px;
+    margin: 0 auto 32px;
+    font-size: 17.5px;
+    line-height: 1.6;
+    opacity: 0.92;
+  }
+
+  .search-form {
+    max-width: 580px;
+    margin: 0 auto;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .input-wrap {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .at-symbol {
+    position: absolute;
+    left: 18px;
+    font-family: var(--serif);
+    font-size: 24px;
+    color: var(--magenta);
+    pointer-events: none;
+  }
+
+  .search-form input {
+    width: 100%;
+    padding: 18px 20px 18px 42px;
+    border-radius: 999px;
+    border: 1.5px solid var(--marron);
+    background-color: #FFFFFF;
+    color: var(--marron);
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 500;
+    outline: none;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .search-form input:focus {
+    border-color: var(--magenta);
+    box-shadow: 0 0 0 4px rgba(186, 77, 153, 0.16);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--magenta);
+    color: var(--crema);
+    border: 1.5px solid var(--marron);
+    padding: 18px 32px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    background-color: var(--marron);
+    transform: translateY(-2px);
+  }
+
+  .btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .helper-note {
+    margin-top: 14px;
+    font-size: 13px;
+    opacity: 0.78;
+  }
+
+  /* Estado de carga */
+  .loading-box {
+    display: none;
+    margin-top: 36px;
+    padding: 36px 28px;
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--marron);
+    border-radius: 20px;
+    text-align: center;
+  }
+
+  .loading-stars {
+    font-size: 24px;
+    color: var(--magenta);
+    letter-spacing: 8px;
+    margin-bottom: 12px;
+    animation: pulseStars 1.4s infinite ease-in-out;
+  }
+
+  .loading-title {
+    font-family: var(--serif);
+    font-size: 30px;
+    margin-bottom: 6px;
+  }
+
+  .loading-step {
+    font-size: 15px;
+    opacity: 0.85;
+  }
+
+  /* Error */
+  .error-box {
+    display: none;
+    margin-top: 28px;
+    padding: 20px 24px;
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--magenta);
+    border-radius: 14px;
+    color: var(--marron);
+    font-size: 15.5px;
+    text-align: center;
+  }
+
+  /* Resultados */
+  .results-wrap {
+    display: none;
+    margin-top: 48px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .profile-banner {
+    background-color: var(--marron);
+    color: var(--crema);
+    border-radius: 20px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    border: 1.5px solid var(--marron);
+  }
+
+  .profile-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--oliva);
+    margin-bottom: 10px;
+  }
+
+  .profile-banner h2 {
+    font-family: var(--serif);
+    font-weight: normal;
+    font-size: clamp(32px, 4vw, 46px);
+    color: var(--rosa-claro);
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .profile-banner p {
+    font-size: 16.5px;
+    opacity: 0.94;
+  }
+
+  /* Tarjetas de diagnóstico */
+  .diag-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--marron);
+    border-radius: 20px;
+    padding: 32px 28px;
+    box-shadow: 7px 7px 0px var(--marron);
+  }
+
+  .card.card-rosa {
+    background-color: var(--rosa-claro);
+  }
+
+  .card.card-oliva {
+    background-color: var(--oliva);
+    margin-bottom: 32px;
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--magenta);
+    margin-bottom: 10px;
+  }
+
+  .card.card-oliva .card-tag {
+    color: var(--marron);
+  }
+
+  .card h3 {
+    font-family: var(--serif);
+    font-weight: normal;
+    font-size: 32px;
+    line-height: 1.12;
+    margin-bottom: 14px;
+  }
+
+  .card p {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  /* Bloques de guiones */
+  .script-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--marron);
+    border-radius: 22px;
+    padding: 36px 32px;
+    margin-bottom: 28px;
+    box-shadow: 8px 8px 0px var(--marron);
+  }
+
+  .script-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(84, 48, 28, 0.16);
+    margin-bottom: 22px;
+  }
+
+  .script-header h3 {
+    font-family: var(--serif);
+    font-weight: normal;
+    font-size: 34px;
+    line-height: 1.12;
+  }
+
+  .copy-btn {
+    background-color: var(--crema);
+    color: var(--marron);
+    border: 1.5px solid var(--marron);
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .copy-btn:hover {
+    background-color: var(--magenta);
+    color: var(--crema);
+    border-color: var(--magenta);
+  }
+
+  .script-block {
+    margin-bottom: 18px;
+  }
+
+  .script-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--magenta);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .script-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .script-list li {
+    background-color: var(--crema);
+    border-left: 3px solid var(--magenta);
+    padding: 12px 16px;
+    border-radius: 0 10px 10px 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+
+  .caption-box {
+    background-color: var(--rosa-claro);
+    border: 1px solid rgba(84, 48, 28, 0.22);
+    border-radius: 12px;
+    padding: 16px 18px;
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: pre-line;
+  }
+
+  /* CTA Final hacia Liveclass / Programa */
+  .cta-final {
+    background-color: var(--magenta);
+    color: var(--crema);
+    border: 2px solid var(--marron);
+    border-radius: 24px;
+    padding: 46px 38px;
+    text-align: center;
+    margin-top: 40px;
+    box-shadow: 10px 10px 0px var(--marron);
+  }
+
+  .cta-final .kicker {
+    color: var(--rosa-claro);
+  }
+
+  .cta-final h2 {
+    font-family: var(--serif);
+    font-weight: normal;
+    font-size: clamp(34px, 4.4vw, 52px);
+    line-height: 1.08;
+    margin-bottom: 14px;
+  }
+
+  .cta-final h2 em {
+    color: var(--rosa-claro);
+    font-style: italic;
+  }
+
+  .cta-final p {
+    max-width: 620px;
+    margin: 0 auto 28px;
+    font-size: 17px;
+    opacity: 0.96;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-crema {
+    background-color: var(--crema);
+    color: var(--marron);
+    border: 1.5px solid var(--marron);
+  }
+
+  .btn-crema:hover {
+    background-color: var(--oliva);
+    color: var(--marron);
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--crema);
+    border: 1.5px solid var(--crema);
+  }
+
+  .btn-ghost:hover {
+    background-color: var(--marron);
+    border-color: var(--marron);
+  }
+
+  footer {
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 13px;
+    opacity: 0.78;
+    border-top: 1px solid rgba(84, 48, 28, 0.14);
+  }
+
+  @keyframes pulseStars {
+    0%, 100% { opacity: 0.4; transform: scale(0.96); }
+    50% { opacity: 1; transform: scale(1.04); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 760px) {
+    .hero-box { padding: 36px 22px; }
+    .diag-grid { grid-template-columns: 1fr; }
+    .script-card { padding: 26px 20px; }
+    .cta-final { padding: 34px 22px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="nav">
+    <a href="https://felacuadra.com" class="logo">Fe <em>Lacuadra</em></a>
+    <span class="nav-pill">★ Diagnóstico La Firma</span>
+  </header>
+
+  <main class="container">
+    <section class="hero-box">
+      <span class="kicker">★ Recurso Gratuito · Casa Creativa & High Ticket</span>
+      <h1>Analizá tu Instagram y llevate <em>tu diagnóstico + 2 guiones</em></h1>
+      <p class="hero-lead">
+        Escribí tu usuario público de Instagram. Vamos a revisar cómo se siente hoy tu marca, qué está frenando tus ventas high ticket en orgánico y armarte 1 Reel de prueba + 1 Carrusel listos para publicar.
+      </p>
+
+      <form id="analyzeForm" class="search-form">
+        <div class="input-wrap">
+          <span class="at-symbol">@</span>
+          <input
+            type="text"
+            id="usernameInput"
+            placeholder="tuusuario"
+            autocomplete="off"
+            required
+          >
+        </div>
+        <button type="submit" id="submitBtn" class="btn">Analizar ahora →</button>
+      </form>
+      <p class="helper-note">Solo funciona con cuentas públicas · Tarda unos 15 a 25 segundos en leer tu perfil.</p>
+
+      <div id="loadingBox" class="loading-box">
+        <div class="loading-stars">★ ★ ★</div>
+        <div class="loading-title">Entrando a tu casa creativa...</div>
+        <p id="loadingStep" class="loading-step">Leyendo tu biografía y tus últimos contenidos públicos...</p>
+      </div>
+
+      <div id="errorBox" class="error-box"></div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section id="resultsWrap" class="results-wrap">
+      <div class="profile-banner">
+        <div class="profile-meta">
+          <span>★ Diagnóstico personalizado</span>
+          <span>·</span>
+          <span id="resUsername">@usuario</span>
+          <span>·</span>
+          <span id="resFollowers">0 seguidores</span>
+        </div>
+        <h2 id="resNombre">Tu mirada de marca hoy</h2>
+        <p id="resResumen"></p>
+      </div>
+
+      <div class="diag-grid">
+        <article class="card card-rosa">
+          <span class="card-tag">★ Lo que ya juega a tu favor</span>
+          <h3>Tu base hoy</h3>
+          <p id="resFunciona"></p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">★ Lo que frena tus ventas high ticket</span>
+          <h3>Dónde está el freno</h3>
+          <p id="resFrena"></p>
+        </article>
+      </div>
+
+      <article class="card card-oliva">
+        <span class="card-tag">★ Acción inmediata · 15 minutos hoy</span>
+        <h3>Tu primer movimiento hoy mismo</h3>
+        <p id="resAccion"></p>
+      </article>
+
+      <!-- GUION 1: REEL DE PRUEBA -->
+      <article class="script-card">
+        <div class="script-header">
+          <div>
+            <span class="card-tag">★ Guion 01 · Reel de Prueba</span>
+            <h3 id="reelTitulo">Idea de Reel</h3>
+          </div>
+          <button type="button" class="copy-btn" onclick="copiarBloque('reelCopy')">Copiar guion</button>
+        </div>
+        <div id="reelCopy">
+          <div class="script-block">
+            <span class="script-label">Qué grabar (escena)</span>
+            <p id="reelEscena"></p>
+          </div>
+          <div class="script-block">
+            <span class="script-label">Texto en pantalla</span>
+            <ul id="reelTexto" class="script-list"></ul>
+          </div>
+          <div class="script-block" style="margin-bottom: 0;">
+            <span class="script-label">Caption listo para pegar</span>
+            <div id="reelCaption" class="caption-box"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- GUION 2: CARRUSEL -->
+      <article class="script-card">
+        <div class="script-header">
+          <div>
+            <span class="card-tag">★ Guion 02 · Carrusel</span>
+            <h3 id="carruselTitulo">Idea de Carrusel</h3>
+          </div>
+          <button type="button" class="copy-btn" onclick="copiarBloque('carruselCopy')">Copiar carrusel</button>
+        </div>
+        <div id="carruselCopy">
+          <div class="script-block">
+            <span class="script-label">Diapositivas</span>
+            <ul id="carruselSlides" class="script-list"></ul>
+          </div>
+          <div class="script-block" style="margin-bottom: 0;">
+            <span class="script-label">Caption listo para pegar</span>
+            <div id="carruselCaption" class="caption-box"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CIERRE CONVERSIÓN -->
+      <div class="cta-final">
+        <span class="kicker">★ Próximo paso · Martes 22 de diciembre</span>
+        <h2>¿Querés armar tu sistema completo de <em>influencia, firma y high ticket</em>?</h2>
+        <p>
+          Sumate gratis al grupo de WhatsApp de la <strong>Liveclass del martes 22 de diciembre</strong> o agendá una llamada de 30 minutos para revisar tu caso en el Programa Personalizado 1:1 <strong>Consultoría LA FIRMA</strong>.
+        </p>
+        <div class="cta-buttons">
+          <a href="https://chat.whatsapp.com/EaREV5osWoq6ibkRXaUJSr?s=cl&p=i&iam=2" target="_blank" rel="noopener" class="btn btn-crema">Entrar al grupo de la Liveclass →</a>
+          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn btn-ghost">Agendar llamada 1:1 (30 min)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Fe Lacuadra · Influencia, Firma y Servicios High Ticket
+  </footer>
+
+  <script>
+    const form = document.getElementById("analyzeForm");
+    const usernameInput = document.getElementById("usernameInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const loadingBox = document.getElementById("loadingBox");
+    const loadingStep = document.getElementById("loadingStep");
+    const errorBox = document.getElementById("errorBox");
+    const resultsWrap = document.getElementById("resultsWrap");
+
+    const mensajesCarga = [
+      "Leyendo tu biografía y tus últimos contenidos públicos...",
+      "Observando cómo se percibe tu firma y tu propuesta...",
+      "Detectando qué está frenando tus ventas high ticket hoy...",
+      "Escribiendo tu Reel de prueba y tu Carrusel a medida..."
+    ];
+
+    let intervaloCarga = null;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = usernameInput.value.trim();
+      if (!username) return;
+
+      errorBox.style.display = "none";
+      resultsWrap.style.display = "none";
+      loadingBox.style.display = "block";
+      submitBtn.disabled = true;
+
+      let paso = 0;
+      loadingStep.textContent = mensajesCarga[0];
+      intervaloCarga = setInterval(() => {
+        paso = (paso + 1) % mensajesCarga.length;
+        loadingStep.textContent = mensajesCarga[paso];
+      }, 4500);
+
+      try {
+        const response = await fetch("/api/analizar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "No se pudo completar el análisis.");
+        }
+
+        renderResultados(data);
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.style.display = "block";
+      } finally {
+        clearInterval(intervaloCarga);
+        loadingBox.style.display = "none";
+        submitBtn.disabled = false;
+      }
+    });
+
+    function renderResultados(data) {
+      const { profile, analysis } = data;
+
+      document.getElementById("resUsername").textContent = `@${profile.username}`;
+      document.getElementById("resFollowers").textContent = `${Number(profile.followers || 0).toLocaleString("es-AR")} seguidores`;
+      document.getElementById("resNombre").textContent = analysis.nombreMostrado || `@${profile.username}`;
+      document.getElementById("resResumen").textContent = analysis.resumenPerfil || "";
+
+      document.getElementById("resFunciona").textContent = analysis.diagnostico?.loQueYaFunciona || "";
+      document.getElementById("resFrena").textContent = analysis.diagnostico?.loQueFrenaVentas || "";
+      document.getElementById("resAccion").textContent = analysis.diagnostico?.movimientoInmediato || "";
+
+      // Reel
+      document.getElementById("reelTitulo").textContent = analysis.guionReel?.titulo || "Reel de Prueba";
+      document.getElementById("reelEscena").textContent = analysis.guionReel?.escena || "";
+      const reelTextoEl = document.getElementById("reelTexto");
+      reelTextoEl.innerHTML = "";
+      (analysis.guionReel?.textoEnPantalla || []).forEach((linea) => {
+        const li = document.createElement("li");
+        li.textContent = linea;
+        reelTextoEl.appendChild(li);
+      });
+      document.getElementById("reelCaption").textContent = analysis.guionReel?.caption || "";
+
+      // Carrusel
+      document.getElementById("carruselTitulo").textContent = analysis.guionCarrusel?.titulo || "Carrusel";
+      const carruselSlidesEl = document.getElementById("carruselSlides");
+      carruselSlidesEl.innerHTML = "";
+      (analysis.guionCarrusel?.slides || []).forEach((slide) => {
+        const li = document.createElement("li");
+        li.textContent = slide;
+        carruselSlidesEl.appendChild(li);
+      });
+      document.getElementById("carruselCaption").textContent = analysis.guionCarrusel?.caption || "";
+
+      resultsWrap.style.display = "block";
+      resultsWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function copiarBloque(elementId) {
+      const el = document.getElementById(elementId);
+      const texto = el ? el.innerText : "";
+      navigator.clipboard.writeText(texto).then(() => {
+        alert("¡Guion copiado al portapapeles!");
+      });
+    }
+  </script>
+</body>
+</html>
